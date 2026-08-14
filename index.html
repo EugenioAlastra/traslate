@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Traductor simple con texto, voz y foto" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Lo que Dios me dió" />
+    <title>Lo que Dios me dió</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-wrap">
+          <img src="./icon.svg" alt="Logo de la app" class="brand-logo" />
+          <div>
+            <p class="eyebrow">PWA</p>
+            <h1>Lo que Dios me dió</h1>
+          </div>
+        </div>
+        <button id="installBtn" class="secondary hidden" type="button">Instalar</button>
+      </header>
+
+      <section class="panel">
+        <div class="field-row">
+          <div class="lang-group">
+            <label>
+              <span>Idioma de entrada</span>
+              <select id="sourceLang"></select>
+            </label>
+          </div>
+
+          <button id="swapLangBtn" class="swap-btn" type="button" aria-label="Invertir idiomas">⇄</button>
+
+          <div class="lang-group">
+            <label>
+              <span>Idioma de salida</span>
+              <select id="targetLang"></select>
+            </label>
+          </div>
+        </div>
+
+        <label for="textInput" class="field-label">Texto o voz</label>
+        <textarea id="textInput" rows="6" placeholder="Escribe o habla algo para traducir..."></textarea>
+
+        <div class="actions">
+          <button id="translateBtn" type="button">Traducir</button>
+          <button id="voiceBtn" class="secondary" type="button">Hablar</button>
+          <button id="listenInputBtn" class="secondary" type="button">Escuchar entrada</button>
+        </div>
+
+        <div id="status" class="status" aria-live="polite">Listo para traducir.</div>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>Resultado</h2>
+        <div id="translationOutput">Aquí aparecerá la traducción.</div>
+        <button id="speakOutputBtn" class="secondary" type="button">Reproducir audio</button>
+      </section>
+
+      <section class="panel">
+        <div class="image-tools">
+          <label class="upload-label" for="imageInput">
+            <input id="imageInput" type="file" accept="image/*" capture="environment" />
+            <span>Subir foto</span>
+          </label>
+          <button id="ocrBtn" class="secondary" type="button">Leer texto de la foto</button>
+        </div>
+
+        <img id="previewImage" class="preview hidden" alt="Vista previa de la imagen" />
+
+        <div class="actions small">
+          <button id="useExtractedBtn" class="ghost" type="button">Usar texto extraído</button>
+          <button id="translateImageBtn" class="ghost" type="button">Traducir foto</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
